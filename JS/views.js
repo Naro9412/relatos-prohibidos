@@ -1,0 +1,175 @@
+const views = {
+
+inicio: () => {
+
+const recientes = [...relatos]
+.sort((a,b)=>b.id-a.id)
+.slice(0,4);
+
+return `
+<section class="relatos">
+
+<h2>Relatos recientes</h2>
+
+${recientes.map(r=>{
+const v = localStorage.getItem("views_"+r.id) || 0;
+return `
+<article class="relato">
+<h2>${r.titulo}</h2>
+<p class="autor">por ${r.autor}</p>
+<p class="preview">${r.preview}</p>
+<span class="views">👁 ${v} lecturas</span>
+<a href="#/relato/${r.id}" class="leer-mas">Leer más</a>
+</article>
+`;
+}).join("")}
+
+</section>
+`;
+},
+
+relatos: () => `
+<section class="relatos">
+
+<h2>Todos los relatos</h2>
+
+<input 
+type="text" 
+placeholder="Buscar relato..." 
+class="buscador"
+oninput="buscarRelatos(this.value)"
+>
+
+<div id="lista-relatos">
+
+${relatos.map(r=>{
+const v = localStorage.getItem("views_"+r.id) || 0;
+return `
+<article class="relato">
+<h2>${r.titulo}</h2>
+<p class="autor">por ${r.autor}</p>
+<p class="preview">${r.preview}</p>
+<span class="views">👁 ${v} lecturas</span>
+<a href="#/relato/${r.id}">Leer más</a>
+</article>
+`;
+}).join("")}
+
+</div>
+
+</section>
+`,
+
+categorias: () => `
+<section>
+<h2>Categorías</h2>
+<ul class="categorias">
+<li><a href="#/categoria/Romance">Romance</a></li>
+<li><a href="#/categoria/Prohibido">Prohibido</a></li>
+<li><a href="#/categoria/Dominacion">Dominación</a></li>
+</ul>
+</section>
+`,
+
+categoria: (nombre) => {
+
+const filtrados = relatos.filter(r => r.categoria === nombre);
+
+if (!filtrados.length) {
+return `<p>No hay relatos en esta categoría.</p>`;
+}
+
+return `
+<section class="relatos">
+
+<h2>Categoría: ${nombre}</h2>
+
+${filtrados.map(r=>{
+const v = localStorage.getItem("views_"+r.id) || 0;
+return `
+<article class="relato">
+<h2>${r.titulo}</h2>
+<p class="autor">por ${r.autor}</p>
+<p class="preview">${r.preview}</p>
+<span class="views">👁 ${v} lecturas</span>
+<a href="#/relato/${r.id}">Leer más</a>
+</article>
+`;
+}).join("")}
+
+</section>
+`;
+},
+
+colecciones: () => `
+<section>
+<h2>Colecciones exclusivas</h2>
+<p>Series intensas para lectores exigentes.</p>
+<a class="cta" href="#/acceso">Acceso exclusivo 🔥</a>
+</section>
+`,
+
+acceso: () => `
+<section class="acceso">
+<h2>Contenido exclusivo</h2>
+<p>Las versiones completas están disponibles fuera.</p>
+<a class="cta-of" href="https://tulink-aqui.com" target="_blank">
+Acceder 🔥
+</a>
+</section>
+`,
+
+relato: (id) => {
+const r = relatos.find(x => x.id == id);
+if (!r) return `<p>Relato no encontrado</p>`;
+
+const v = localStorage.getItem("views_"+r.id) || 0;
+
+return `
+<article class="relato-full">
+
+<h2>${r.titulo}</h2>
+<p class="autor">por ${r.autor}</p>
+<span class="views">👁 ${v} lecturas</span>
+
+<p>${r.contenido}</p>
+
+<div class="cta">
+<p>Este relato continúa…</p>
+<a href="#/acceso">Leer completo 🔥</a>
+</div>
+
+</article>
+`;
+}
+
+};
+
+
+// ================= BUSCADOR =================
+function buscarRelatos(texto){
+
+texto = texto.toLowerCase();
+
+const cont = document.getElementById("lista-relatos");
+
+const filtrados = relatos.filter(r =>
+r.titulo.toLowerCase().includes(texto) ||
+r.preview.toLowerCase().includes(texto) ||
+r.autor.toLowerCase().includes(texto)
+);
+
+cont.innerHTML = filtrados.map(r=>{
+const v = localStorage.getItem("views_"+r.id) || 0;
+return `
+<article class="relato">
+<h2>${r.titulo}</h2>
+<p class="autor">por ${r.autor}</p>
+<p>${r.preview}</p>
+<span class="views">👁 ${v} lecturas</span>
+<a href="#/relato/${r.id}">Leer más</a>
+</article>
+`;
+}).join("");
+
+}
