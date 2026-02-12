@@ -74,7 +74,6 @@
 <script src="JS/script.js"></script>
 <!-- =========================================== -->
 
-<script src="data.js"></script>
 <script>
 const contenedor = document.getElementById("relatos-container");
 
@@ -98,6 +97,24 @@ recientes.forEach(relato=>{
 function verRelato(id){
     localStorage.setItem("relatoID", id);
     window.location.href = "relato.html";
+}
+</script>
+
+<script>
+function acceptAge(){
+    localStorage.setItem("ageAccepted", "true");
+    document.getElementById("age-gate").style.display = "none";
+}
+
+function denyAge(){
+    window.location.href = "https://google.com";
+}
+
+// cuando carga la página
+window.onload = function(){
+    if(localStorage.getItem("ageAccepted") === "true"){
+        document.getElementById("age-gate").style.display = "none";
+    }
 }
 </script>
 

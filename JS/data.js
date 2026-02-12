@@ -32,9 +32,8 @@ const relatos = [
         categoria: "Dominacion",
         preview: "La ciudad dormía, pero en esa habitación el tiempo parecía haberse detenido…",
         contenido: `
-            La ciudad dormía, pero en esa habitación el tiempo parecía haberse detenido.
-            Sus miradas se encontraron sin necesidad de palabras. 
-            El silencio era espeso, cargado de intención…
+            Todo comenzo, una noche que nos quedamos a dormir en casa de mi suegra, habiamos asistido a una reunion familiar
+            pero me puse algo ebrio y mi esposa decidio que era mejor quedarnos en casa de mi suegra, cuando
         `,
         premium: false
     }
