@@ -1,10 +1,11 @@
 
 // EVENTOS DINÁMICOS PARA SPA
 document.addEventListener("click", e => {
-    if (e.target.tagName === "BUTTON") {
+    if (e.target.tagName === "BUTTON" && !e.target.closest("#age-gate")) {
         alert("Función de lectura completa próximamente 🔥");
     }
 });
+
 
 
 // AGE GATE +18 CON EXPIRACIÓN
