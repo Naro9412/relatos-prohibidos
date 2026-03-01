@@ -64,12 +64,12 @@ return `
 
 categorias: () => `
 <section>
-<h2>Categorías</h2>
-<ul class="categorias">
-<li><a href="#/categoria/Incesto">Incesto</a></li>
-<li><a href="#/categoria/Infidelidad">Infidelidad</a></li>
-<li><a href="#/categoria/Dominacion">Dominación</a></li>
-</ul>
+    <h2 style="text-align:center; margin-bottom:20px;">Explorar Categorías</h2>
+    <div class="categorias">
+        <a href="#/categoria/Incesto" class="categoria">Incesto</a>
+        <a href="#/categoria/Infidelidad" class="categoria">Infidelidad</a>
+        <a href="#/categoria/Dominacion" class="categoria">Dominación</a>
+    </div>
 </section>
 `,
 
