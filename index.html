@@ -2,22 +2,17 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-
     <title>Relatos Prohibidos | Relatos eróticos sin censura</title>
 
-    <!-- SEO -->
     <meta name="description" content="Relatos eróticos sin censura para adultos. Historias sensuales, provocadoras e intensas. Solo para mayores de 18 años.">
     <meta name="robots" content="index, follow">
 
-    <!-- RESPONSIVE -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- ESTILOS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ================= AGE GATE +18 ================= -->
 <div id="age-gate">
     <div class="age-box">
         <h2>Contenido para adultos</h2>
@@ -35,19 +30,15 @@
         </div>
     </div>
 </div>
-<!-- ================================================= -->
-
 <header>
     <div class="header-content">
         <h1>Relatos Prohibidos</h1>
         <p>Historias que se leen en silencio… y se sienten en la piel</p>
 
-        <!-- CTA PRINCIPAL -->
         <a href="#/acceso" class="cta-main">Acceso exclusivo 🔥</a>
     </div>
 </header>
 
-<!-- ================= NAV ================= -->
 <nav>
     <a href="#/inicio">Inicio</a>
     <a href="#/relatos">Relatos</a>
@@ -55,50 +46,19 @@
     <a href="#/colecciones">Colecciones</a>
     <a href="#/acceso" class="cta-nav">Acceso exclusivo</a>
 </nav>
-<!-- ====================================== -->
-
 <main id="app">
-    <!-- SPA -->
-</main>
+    </main>
 
 <footer>
     <p>© 2026 Relatos Prohibidos | Solo para mayores de 18 años</p>
     <p class="disclaimer">Este sitio no aloja contenido ilegal. Todo el material es ficción.</p>
 </footer>
 
-<!-- ================= SCRIPTS ================= -->
 <script src="JS/data.js"></script>
 <script src="JS/views.js"></script>
 <script src="JS/router.js"></script>
 <script src="JS/app.js"></script>
 <script src="JS/script.js"></script>
-<!-- =========================================== -->
-
-<script>
-
-
-// ordenar por id descendente (más nuevo primero)
-const recientes = [...relatos].sort((a,b)=>b.id-a.id).slice(0,4);
-
-recientes.forEach(relato=>{
-    const card = document.createElement("div");
-    card.className = "card";
-
-    card.innerHTML = `
-        <h3>${relato.titulo}</h3>
-        <p class="autor">Por ${relato.autor}</p>
-        <p>${relato.preview}</p>
-        <button onclick="verRelato(${relato.id})">Leer más</button>
-    `;
-
-    contenedor.appendChild(card);
-});
-
-function verRelato(id){
-    localStorage.setItem("relatoID", id);
-    window.location.href = "relato.html";
-}
-</script>
 
 <script>
 function acceptAge(){
@@ -110,14 +70,13 @@ function denyAge(){
     window.location.href = "https://google.com";
 }
 
-// cuando carga la página
-window.onload = function(){
+// Control de acceso al cargar
+window.addEventListener('load', () => {
     if(localStorage.getItem("ageAccepted") === "true"){
         document.getElementById("age-gate").style.display = "none";
     }
-}
+});
 </script>
-
 
 </body>
 </html>

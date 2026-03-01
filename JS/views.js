@@ -62,16 +62,21 @@ return `
 </section>
 `,
 
-categorias: () => `
-<section>
-    <h2 style="text-align:center; margin-bottom:20px;">Explorar Categorías</h2>
-    <div class="categorias">
-        <a href="#/categoria/Incesto" class="categoria">Incesto</a>
-        <a href="#/categoria/Infidelidad" class="categoria">Infidelidad</a>
-        <a href="#/categoria/Dominacion" class="categoria">Dominación</a>
-    </div>
-</section>
-`,
+categorias: () => {
+    // 1. Extraemos categorías, quitamos nulos y duplicados
+    const categoriasUnicas = [...new Set(relatos.map(r => r.categoria))].filter(c => c);
+
+    return `
+    <section>
+        <h2 style="text-align:center; margin-top:20px;">Explorar por Género</h2>
+        <div class="categorias">
+            ${categoriasUnicas.map(cat => `
+                <a href="#/categoria/${cat}" class="categoria">${cat}</a>
+            `).join("")}
+        </div>
+    </section>
+    `;
+},
 
 categoria: (nombre) => {
 
