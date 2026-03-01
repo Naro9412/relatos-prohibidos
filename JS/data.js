@@ -16,7 +16,7 @@ const relatos = [
         id: 2,
         titulo: "Entre miradas",
         autor: "Luna Roja",
-        categoria: "Prohibido",
+        categoria: "Infidelidad",
         preview: "No fue necesario decir nada, bastó una mirada para entenderlo todo…",
         contenido: `
             No fue necesario decir nada.
@@ -29,7 +29,7 @@ const relatos = [
         id: 3,
         titulo: "Mi suegra es toda una Milf",
         autor: "Anónimo",
-        categoria: "Dominacion",
+        categoria: "Incesto",
         preview: "La ciudad dormía, pero en esa habitación el tiempo parecía haberse detenido…",
         contenido: `
             Todo comenzo, una noche que nos quedamos a dormir en casa de mi suegra, habiamos asistido a una reunion familiar

@@ -33,12 +33,14 @@ relatos: () => `
 
 <h2>Todos los relatos</h2>
 
+<div class="buscador-box">
 <input 
 type="text" 
-placeholder="Buscar relato..." 
+placeholder="🔎 Buscar relato..." 
 class="buscador"
 oninput="buscarRelatos(this.value)"
 >
+</div>
 
 <div id="lista-relatos">
 
@@ -64,8 +66,8 @@ categorias: () => `
 <section>
 <h2>Categorías</h2>
 <ul class="categorias">
-<li><a href="#/categoria/Romance">Romance</a></li>
-<li><a href="#/categoria/Prohibido">Prohibido</a></li>
+<li><a href="#/categoria/Incesto">Incesto</a></li>
+<li><a href="#/categoria/Infidelidad">Infidelidad</a></li>
 <li><a href="#/categoria/Dominacion">Dominación</a></li>
 </ul>
 </section>
@@ -76,7 +78,7 @@ categoria: (nombre) => {
 const filtrados = relatos.filter(r => r.categoria === nombre);
 
 if (!filtrados.length) {
-return `<p>No hay relatos en esta categoría.</p>`;
+return `<p style="text-align:center;margin-top:40px">No hay relatos en esta categoría 😢</p>`;
 }
 
 return `
@@ -159,13 +161,21 @@ r.preview.toLowerCase().includes(texto) ||
 r.autor.toLowerCase().includes(texto)
 );
 
+if(!filtrados.length){
+cont.innerHTML = `
+<p style="text-align:center;margin-top:40px;font-size:1.1rem;opacity:.7">
+No se encontraron relatos 😢
+</p>`;
+return;
+}
+
 cont.innerHTML = filtrados.map(r=>{
 const v = localStorage.getItem("views_"+r.id) || 0;
 return `
 <article class="relato">
 <h2>${r.titulo}</h2>
 <p class="autor">por ${r.autor}</p>
-<p>${r.preview}</p>
+<p class="preview">${r.preview}</p>
 <span class="views">👁 ${v} lecturas</span>
 <a href="#/relato/${r.id}">Leer más</a>
 </article>
