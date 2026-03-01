@@ -3,7 +3,7 @@ const relatos = [
         id: 1,
         titulo: "Una noche inesperada",
         autor: "Anónimo",
-        categoria: "Romance",
+        categoria: "Dominacion",
         preview: "La ciudad dormía, pero en esa habitación el tiempo parecía haberse detenido…",
         contenido: `
             La ciudad dormía, pero en esa habitación el tiempo parecía haberse detenido.
