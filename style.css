@@ -239,3 +239,44 @@ footer {
     box-shadow:0 0 0 2px #ff9ff3;
     background:rgba(255,255,255,0.2);
 }
+
+/* Barra de desplazamiento elegante */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0f0c29;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #ff6b81, #ff9ff3);
+    border-radius: 10px;
+}
+
+/* Animación de entrada para las secciones */
+section {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estilo mejorado para la lectura del relato */
+.relato-full {
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+    font-size: 1.15rem;
+    color: #e0e0e0;
+    text-align: justify;
+}
+
+.relato-full h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #ff6b81, #ff9ff3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

@@ -127,27 +127,46 @@ Acceder 🔥
 `,
 
 relato: (id) => {
-const r = relatos.find(x => x.id == id);
-if (!r) return `<p>Relato no encontrado</p>`;
+    const r = relatos.find(x => x.id == id);
+    if (!r) return `<p>Relato no encontrado</p>`;
 
-const v = localStorage.getItem("views_"+r.id) || 0;
+    const v = localStorage.getItem("views_" + r.id) || 0;
 
-return `
-<article class="relato-full">
+    // Lógica para buscar relatos del mismo género (que no sea el mismo que está leyendo)
+    const relacionados = relatos
+        .filter(item => item.categoria === r.categoria && item.id != r.id)
+        .slice(0, 2);
 
-<h2>${r.titulo}</h2>
-<p class="autor">por ${r.autor}</p>
-<span class="views">👁 ${v} lecturas</span>
+    return `
+    <article class="relato-full">
+        <h2>${r.titulo}</h2>
+        <p class="autor" style="text-align:center;">Escrito por: ${r.autor}</p>
+        <div style="text-align:center; margin-bottom:30px; opacity:0.6;">👁 ${v} lecturas</div>
 
-<p>${r.contenido}</p>
+        <div class="contenido-texto">
+            ${r.contenido.split('\n').map(parrafo => `<p style="margin-bottom:20px;">${parrafo}</p>`).join('')}
+        </div>
 
-<div class="cta">
-<p>Este relato continúa…</p>
-<a href="#/acceso">Leer completo 🔥</a>
-</div>
+        <div class="cta" style="margin-top:50px; border-top: 1px solid rgba(255,255,255,0.1); padding-top:30px;">
+            <p>¿Quieres leer el final sin censura?</p>
+            <a href="#/acceso" class="categoria" style="display:inline-block; margin-top:10px;">Acceso exclusivo 🔥</a>
+        </div>
 
-</article>
-`;
+        ${relacionados.length > 0 ? `
+            <div class="relacionados" style="margin-top:60px;">
+                <h3>También te puede interesar...</h3>
+                <div class="relatos" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    ${relacionados.map(rel => `
+                        <article class="relato">
+                            <h4>${rel.titulo}</h4>
+                            <a href="#/relato/${rel.id}" style="color:#ff9ff3; font-size:0.9rem;">Leer ahora →</a>
+                        </article>
+                    `).join('')}
+                </div>
+            </div>
+        ` : ''}
+    </article>
+    `;
 }
 
 };

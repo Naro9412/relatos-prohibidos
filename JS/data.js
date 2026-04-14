@@ -1,7 +1,7 @@
 const relatos = [
     {
         id: 1,
-        titulo: "Una noche inesperada",
+        titulo: "Mi comadre es toda una chica mala",
         autor: "Anónimo",
         categoria: "Dominacion",
         preview: "La ciudad dormía, pero en esa habitación el tiempo parecía haberse detenido…",
